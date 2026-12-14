@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AniPulse - Anime, Manga and Donghua Release Tracker</title>
+<meta name="description" content="AniPulse is a release tracker for anime, manga and donghua. See what airs today, countdowns and reminders. No account needed.">
+<meta name="theme-color" content="#07061A">
+<meta property="og:title" content="AniPulse - Anime, Manga and Donghua Release Tracker">
+<meta property="og:description" content="See what airs today, countdowns and reminders for anime, manga and donghua.">
+<meta property="og:image" content="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07061A;
+    --surface: #12102B;
+    --surface-alt: #1D1A42;
+    --border: #2A2658;
+    --text: #FFFFFF;
+    --muted: #A9A5CF;
+    --blue: #3B82F6;
+    --purple: #7C3AED;
+    --violet: #C026D3;
+    --cyan: #22D3EE;
+    --pink: #EC4899;
+    --gold: #FACC15;
+    --grad: linear-gradient(135deg, #3B82F6, #7C3AED, #C026D3);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Poppins, system-ui, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--cyan); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 40px; height: 40px; border-radius: 12px; }
+  .brand b { font-size: 18px; font-weight: 900; display: block; line-height: 1.1; }
+  .brand small { display: block; color: var(--muted); font-size: 11px; font-weight: 600; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; margin-left: 14px; }
+  nav a:hover { color: var(--text); }
+
+  .hero { padding: 36px 0 28px; }
+  .pill { display: inline-block; background: var(--purple); color: #fff; border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 800; letter-spacing: 0.3px; }
+  h1 { font-size: 40px; line-height: 1.1; font-weight: 900; margin: 18px 0 12px; }
+  .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { color: var(--muted); font-size: 16px; max-width: 580px; margin: 0 0 20px; }
+  .soon { display: inline-block; border: 1px solid var(--border); background: var(--surface); border-radius: 14px; padding: 12px 18px; color: var(--muted); font-weight: 700; font-size: 14px; }
+
+  section { padding: 26px 0; }
+  h2 { font-size: 24px; font-weight: 900; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+  .grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) {
+    h1 { font-size: 52px; }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+    .grid.two { grid-template-columns: repeat(2, 1fr); }
+  }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .step-n { width: 34px; height: 34px; border-radius: 12px; background: var(--grad); display: grid; place-items: center; font-weight: 900; margin-bottom: 10px; }
+  .tag { display: inline-block; border: 1px solid var(--purple); color: #A78BFA; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; margin: 0 6px 6px 0; }
+  .badge { display: inline-block; background: var(--violet); color: #fff; border-radius: 8px; padding: 3px 9px; font-size: 11px; font-weight: 800; margin-bottom: 8px; }
+
+  .shots { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+  @media (min-width: 640px) { .shots { grid-template-columns: repeat(4, 1fr); } }
+  figure { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 8px; }
+  figure img { width: 100%; border-radius: 12px; display: block; }
+  figcaption { color: var(--muted); font-size: 12px; text-align: center; margin-top: 6px; }
+
+  .note { border-left: 3px solid var(--cyan); background: var(--surface); padding: 14px 16px; border-radius: 12px; color: var(--muted); font-size: 14px; }
+  details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+  summary { font-weight: 800; cursor: pointer; }
+  details p { color: var(--muted); margin: 8px 0 0; font-size: 14px; }
+
+  footer { border-top: 1px solid var(--border); margin-top: 28px; padding: 22px 0 36px; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); margin-right: 14px; }
+  footer p { margin: 6px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <img src="icon.png" alt="AniPulse icon">
+      <div>
+        <b>AniPulse</b>
+        <small>Watch &middot; Track &middot; Explore</small>
+      </div>
+    </div>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <span class="pill">Anime &middot; Manga &middot; Donghua</span>
+    <h1>Never miss a <span class="grad">release</span>.</h1>
+    <p class="lede">AniPulse shows what airs today, what is new this week, and what is coming next season. Set a reminder and get notified before the next episode.</p>
+    <span class="soon">Coming soon on Android</span>
+  </div>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p class="sub">Three simple steps.</p>
+    <div class="grid three">
+      <div class="card">
+        <div class="step-n">1</div>
+        <h3>Pick a title</h3>
+        <p>Browse anime, manga or donghua and open the title you follow.</p>
+      </div>
+      <div class="card">
+        <div class="step-n">2</div>
+        <h3>Set a reminder</h3>
+        <p>Tap "Remind me at release" when the next date is announced.</p>
+      </div>
+      <div class="card">
+        <div class="step-n">3</div>
+        <h3>Get notified</h3>
+        <p>AniPulse sends you a notification when the episode is about to air.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Features</h2>
+    <p class="sub">Everything you need to follow your next release.</p>
+    <div class="grid two">
+      <div class="card"><h3>Release schedule</h3><p>See what airs today, what is new this week, and what is coming next.</p></div>
+      <div class="card"><h3>Countdowns</h3><p>A live countdown to the next episode, when AniList has a confirmed date.</p></div>
+      <div class="card"><h3>Reminders</h3><p>Pick the episodes you care about and get a notification at release time.</p></div>
+      <div class="card"><h3>Likes and ratings</h3><p>Like titles and rate them from 1 to 10. Your rating is saved on your device link.</p></div>
+      <div class="card"><h3>Reviews</h3><p>Write short reviews for a title and read what other fans think.</p></div>
+      <div class="card"><h3>Titles in one place</h3><p>Anime, manga and donghua, with genres, studios, episodes and season info.</p></div>
+    </div>
+  </section>
+
+  <section id="types">
+    <h2>Anime, manga and donghua</h2>
+    <p class="sub">Track all three in one app.</p>
+    <div class="grid three">
+      <div class="card"><span class="badge">ANIME</span><h3>Weekly episodes</h3><p>Track new episodes and season premieres.</p></div>
+      <div class="card"><span class="badge">MANGA</span><h3>New chapters</h3><p>Chapter timing is approximate, as manga releases vary.</p></div>
+      <div class="card"><span class="badge">DONGHUA</span><h3>Chinese animation</h3><p>Follow donghua releases alongside anime.</p></div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <h2>Screenshots</h2>
+    <p class="sub">A look inside the app.</p>
+    <div class="shots">
+      <figure><img src="screenshots/home.png" alt="AniPulse home screen" onerror="this.closest('figure').style.display='none'"><figcaption>Home</figcaption></figure>
+      <figure><img src="screenshots/details.png" alt="AniPulse details screen" onerror="this.closest('figure').style.display='none'"><figcaption>Details</figcaption></figure>
+      <figure><img src="screenshots/schedule.png" alt="AniPulse schedule screen" onerror="this.closest('figure').style.display='none'"><figcaption>Schedule</figcaption></figure>
+      <figure><img src="screenshots/settings.png" alt="AniPulse settings screen" onerror="this.closest('figure').style.display='none'"><figcaption>Settings</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <h2>Privacy first</h2>
+    <p class="sub">We keep it simple.</p>
+    <div class="note">
+      No account and no sign-up. AniPulse does not ask for your name, email address or phone number. The app creates an anonymous Guest ID on your device. Ads are shown through Unity LevelPlay. Read the full <a href="https://anipulseapp.github.io/privacy.html">Privacy Policy</a>.
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <p class="sub">Quick answers.</p>
+    <details open>
+      <summary>How do I set a reminder?</summary>
+      <p>Open any title and tap "Remind me at release".</p>
+    </details>
+    <details>
+      <summary>Why is part of the story locked?</summary>
+      <p>The first few lines are free. Watch a short ad to read the full story. It stays open for 6 hours for that title only.</p>
+    </details>
+    <details>
+      <summary>Why do I not need to log in?</summary>
+      <p>AniPulse gives your phone an anonymous Guest ID, so you can like and rate titles without creating an account.</p>
+    </details>
+    <details>
+      <summary>Where does the data come from?</summary>
+      <p>Anime, manga and donghua information comes from AniList (anilist.co). AniPulse is not affiliated with AniList.</p>
+    </details>
+    <details>
+      <summary>Why does a title show no countdown?</summary>
+      <p>AniList does not have a confirmed date for the next episode of every title yet.</p>
+    </details>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="sub">Report a problem, ask a question, or request your data.</p>
+    <div class="note">
+      Email us at <a href="mailto:anipulsesupport@gmail.com">anipulsesupport@gmail.com</a>.
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      <a href="https://anipulseapp.github.io/privacy.html">Privacy Policy</a>
+      <a href="https://anipulseapp.github.io/terms.html">Terms of Use</a>
+      <a href="mailto:anipulsesupport@gmail.com">Contact</a>
+    </p>
+    <p>AniPulse is not affiliated with, endorsed by or sponsored by AniList. Title information is provided by AniList.</p>
+    <p>&copy; 2026 AniPulse. Version 1.0.0.</p>
+  </footer>
+
+</div>
+</body>
+</html>
