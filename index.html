@@ -27,6 +27,7 @@
     --cyan: #22D3EE;
     --pink: #EC4899;
     --gold: #FACC15;
+    --green: #16A34A;
     --grad: linear-gradient(135deg, #3B82F6, #7C3AED, #C026D3);
   }
   * { box-sizing: border-box; }
@@ -54,7 +55,23 @@
   h1 { font-size: 40px; line-height: 1.1; font-weight: 900; margin: 18px 0 12px; }
   .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .lede { color: var(--muted); font-size: 16px; max-width: 580px; margin: 0 0 20px; }
-  .soon { display: inline-block; border: 1px solid var(--border); background: var(--surface); border-radius: 14px; padding: 12px 18px; color: var(--muted); font-weight: 700; font-size: 14px; }
+
+  .store-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .store-grid { grid-template-columns: 1fr 1fr; } }
+  .store-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .store-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .store-card h3 { margin: 0; font-size: 18px; font-weight: 800; }
+  .store-for { margin: 0; color: var(--muted); font-size: 13px; }
+  .status { display: inline-block; border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 800; }
+  .status-live { background: #14532D; color: #86EFAC; }
+  .status-soon { background: var(--surface-alt); color: var(--gold); border: 1px solid var(--border); }
+  .store-steps { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+  .store-steps li { margin: 4px 0; }
+  .btn { display: block; text-align: center; border-radius: 14px; padding: 14px 18px; text-decoration: none; color: #fff; font-size: 15px; font-weight: 800; margin-top: auto; }
+  .btn-amazon { background: var(--grad); }
+  .btn-android { background: var(--green); }
+  .btn-off { opacity: 0.55; cursor: not-allowed; }
+  .dl-note { color: var(--muted); font-size: 12px; margin: 14px 0 0; }
 
   section { padding: 26px 0; }
   h2 { font-size: 24px; font-weight: 900; margin: 0 0 6px; }
@@ -69,14 +86,7 @@
   .card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
   .card p { margin: 0; color: var(--muted); font-size: 14px; }
   .step-n { width: 34px; height: 34px; border-radius: 12px; background: var(--grad); display: grid; place-items: center; font-weight: 900; margin-bottom: 10px; }
-  .tag { display: inline-block; border: 1px solid var(--purple); color: #A78BFA; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; margin: 0 6px 6px 0; }
   .badge { display: inline-block; background: var(--violet); color: #fff; border-radius: 8px; padding: 3px 9px; font-size: 11px; font-weight: 800; margin-bottom: 8px; }
-
-  .shots { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
-  @media (min-width: 640px) { .shots { grid-template-columns: repeat(4, 1fr); } }
-  figure { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 8px; }
-  figure img { width: 100%; border-radius: 12px; display: block; }
-  figcaption { color: var(--muted); font-size: 12px; text-align: center; margin-top: 6px; }
 
   .note { border-left: 3px solid var(--cyan); background: var(--surface); padding: 14px 16px; border-radius: 12px; color: var(--muted); font-size: 14px; }
   details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
@@ -102,6 +112,7 @@
     <nav>
       <a href="#how">How it works</a>
       <a href="#features">Features</a>
+      <a href="#download">Download</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -111,7 +122,6 @@
     <span class="pill">Anime &middot; Manga &middot; Donghua</span>
     <h1>Never miss a <span class="grad">release</span>.</h1>
     <p class="lede">AniPulse shows what airs today, what is new this week, and what is coming next season. Set a reminder and get notified before the next episode.</p>
-    <span class="soon">Coming soon on Android</span>
   </div>
 
   <section id="how">
@@ -143,10 +153,44 @@
       <div class="card"><h3>Release schedule</h3><p>See what airs today, what is new this week, and what is coming next.</p></div>
       <div class="card"><h3>Countdowns</h3><p>A live countdown to the next episode, when AniList has a confirmed date.</p></div>
       <div class="card"><h3>Reminders</h3><p>Pick the episodes you care about and get a notification at release time.</p></div>
-      <div class="card"><h3>Likes and ratings</h3><p>Like titles and rate them from 1 to 10. Your rating is saved on your device link.</p></div>
+      <div class="card"><h3>Likes and ratings</h3><p>Like titles and rate them from 1 to 10. An average rating appears once a title has 20 ratings.</p></div>
       <div class="card"><h3>Reviews</h3><p>Write short reviews for a title and read what other fans think.</p></div>
       <div class="card"><h3>Titles in one place</h3><p>Anime, manga and donghua, with genres, studios, episodes and season info.</p></div>
     </div>
+  </section>
+
+  <section id="download">
+    <h2>Download</h2>
+    <p class="sub">Pick the store that works for your device.</p>
+    <div class="store-grid">
+      <div class="store-card">
+        <div class="store-head">
+          <h3>Amazon Appstore</h3>
+          <span class="status status-live">Live</span>
+        </div>
+        <p class="store-for">For Fire TV and Fire Tablet</p>
+        <ol class="store-steps">
+          <li>Tap the button below to open AniPulse on Amazon.</li>
+          <li>Tap Get or Download.</li>
+          <li>Open AniPulse from your apps.</li>
+        </ol>
+        <a class="btn btn-amazon" href="https://www.amazon.com/gp/product/B0HW39JB59" target="_blank" rel="noopener">Download from Amazon Appstore</a>
+      </div>
+      <div class="store-card">
+        <div class="store-head">
+          <h3>APKPure</h3>
+          <span class="status status-soon">Coming soon</span>
+        </div>
+        <p class="store-for">For Android phones</p>
+        <ol class="store-steps">
+          <li>Open APKPure once AniPulse is listed there.</li>
+          <li>Search for AniPulse and tap Download.</li>
+          <li>Install the app and open it.</li>
+        </ol>
+        <span class="btn btn-android btn-off" aria-disabled="true">Download from APKPure (Coming soon)</span>
+      </div>
+    </div>
+    <p class="dl-note">If your phone shows a warning while installing, this is normal. The app is installed from outside the Play Store, so the phone checks it more carefully.</p>
   </section>
 
   <section id="types">
@@ -159,22 +203,11 @@
     </div>
   </section>
 
-  <section id="screens">
-    <h2>Screenshots</h2>
-    <p class="sub">A look inside the app.</p>
-    <div class="shots">
-      <figure><img src="screenshots/home.png" alt="AniPulse home screen" onerror="this.closest('figure').style.display='none'"><figcaption>Home</figcaption></figure>
-      <figure><img src="screenshots/details.png" alt="AniPulse details screen" onerror="this.closest('figure').style.display='none'"><figcaption>Details</figcaption></figure>
-      <figure><img src="screenshots/schedule.png" alt="AniPulse schedule screen" onerror="this.closest('figure').style.display='none'"><figcaption>Schedule</figcaption></figure>
-      <figure><img src="screenshots/settings.png" alt="AniPulse settings screen" onerror="this.closest('figure').style.display='none'"><figcaption>Settings</figcaption></figure>
-    </div>
-  </section>
-
   <section id="privacy">
     <h2>Privacy first</h2>
     <p class="sub">We keep it simple.</p>
     <div class="note">
-      No account and no sign-up. AniPulse does not ask for your name, email address or phone number. The app creates an anonymous Guest ID on your device. Ads are shown through Unity LevelPlay. Read the full <a href="https://anipulseapp.github.io/privacy.html">Privacy Policy</a>.
+      No account and no sign-up. AniPulse does not ask for your name, email address or phone number. The app creates an anonymous Guest ID on your device. Your likes, ratings and reviews are linked to that Guest ID on our server. Your reminder list, adult content setting and story unlock progress are stored only on your device. Ads are shown through Unity LevelPlay. Read the full <a href="https://anipulseapp.github.io/privacy.html">Privacy Policy</a>.
     </div>
   </section>
 
@@ -187,7 +220,7 @@
     </details>
     <details>
       <summary>Why is part of the story locked?</summary>
-      <p>The first few lines are free. Watch a short ad to read the full story. It stays open for 6 hours for that title only.</p>
+      <p>The first few lines are free. Watch 2 short ads to read the full story. It stays open for 6 hours for that title only.</p>
     </details>
     <details>
       <summary>Why do I not need to log in?</summary>
